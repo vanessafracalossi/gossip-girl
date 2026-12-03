@@ -16,9 +16,9 @@
                 margin: 0;
                 min-height: 100%;
                 background-color: #000;
-            }
+           }
 
-            body {
+           body {
                 margin: 0;
                 min-height: 100vh;
                 box-sizing: border-box;
@@ -31,247 +31,126 @@
 
                 padding: 100px 10px 0;
                 font-family: 'Poppins', sans-serif;
-            }
 
-            .post {
-                background-color: white;
-                border-radius: 20px;
-                padding: 15px;
-
-                .image {
-                    width: 170px;
-                    margin-top: 8px;
+                @media (min-width: 1024px) {                    
+                    background-image: url('images/background-desktop.jpeg');
+                    padding-top: 370px;
                 }
-            }
-
-            .sidebar {
-                font-weight: 300;
-                letter-spacing: -0.5px;
-                color: white;
-                font-size: 10px !important;
-                
-                .welcome {
-                    color: #319ed3;
-                    text-shadow: 0 0 4px #319ed380;
-                }                
-            }
-
-            .gossip {
-                color: #CA857A;
-                text-shadow: 0 0 4px #A34E3D;
-            }
-
-            .pics {
-                color: #F5F8D1;
-                text-shadow: 0 0 4px #BFC477;
-            }
-
-            .parties {
-                color: #C67C99;
-                text-shadow: 0 0 4px #A33D69;
-            }
-
-            .confirmed {
-                color: #89985C;
-                text-shadow: 0 0 4px #4D5C28;
-            }
-
-            .flex {
-                display: flex;
-
-                .column {
-                    flex-direction: column;
-                }
-
-                .align-center {
-                    align-items: center;
-                }
-            }
-
-            h1, h2 {
-                margin: 0;
-            }
-
-            h1 {
-                font-size: 15px;
-            }
-
-            h2 {
-                font-size: 8px;
-            }
-
-            p {
-                margin-block-end: 0;
-                font-size: 8px;
-            }
-
-            .gap-10 {
-                gap: 10px;
-            }
-
-            .xoxo {
-                color: #319ed3;
-                text-align: right;
-            }
-
-            .text-right {
-                text-align: right;
-            }
-
-            .flex-1 {
-                flex: 1;
-            }
-
-            .flex-2 {
-                flex: 2;
-            }
-
-            .confirmed-guests {
-                display: flex;
-                gap: 6px;
-                margin-top: 10px;
-                width: 100%;
-                max-width: 160px;
-            }
-
-            .guest {
-                position: relative;
-                box-sizing: border-box;
-                width: 45px;
-                aspect-ratio: 1;
-                background-color: #BFC477;
-                border-radius: 50%;
-                box-shadow: 0 0 4px #4D5C2880;
-                overflow: hidden;
-            }
-
-            .guest img {
-                position: absolute;
-                top: 7%;
-                left: 10%;
-                width: 80%;
-                height: 72%;
-                border-radius: 50%;
-                object-fit: cover;
-                object-position: center;
-            }
-
-            .guest span {
-                position: absolute;
-                bottom: 4%;
-                left: 0;
-                width: 100%;
-                text-align: center;
-                color: #252525;
-                font-family: 'Poppins', sans-serif;
-                font-size: 7px;
-                font-weight: bold;
-                letter-spacing: 0;
-                line-height: 1;
-            }
+           }            
         </style>
+        <link rel="stylesheet" href="style/global.css">
+        <link rel="stylesheet" href="style/welcome.css">
         <link rel="stylesheet" href="style/rsvp.css">
         <link rel="stylesheet" href="style/spotted.css">
         <link rel="stylesheet" href="style/dresscode.css">
     </head>
     <body>
         <section class="flex gap-10" id="welcome">
-            <div class="sidebar">
-                <h1 class="welcome">bem-vindo</h1>
-                <h2>ao Gossip Girl!
+            <div class="sidebar flex-1">
+                <div class="sidebar-menu">
+                    <h1 class="welcome">bem-vindo</h1>
+                    <h2>ao Gossip Girl!
+                        <br/>
+                        Sua fonte exclusiva sobre a festa da Fernanda.
+                    </h2>
                     <br/>
-                    Sua fonte exclusiva sobre a festa da Fernanda.
-                </h2>
-                <br/>
-                <h1 class="gossip">fofoca</h1>
-                <h2>Minhas fontes confirmaram todas as informações do evento. <a href="#spotted">CLIQUE AQUI</a> para visualizar de forma exclusiva!</h2>
-                <br/>
-                <h1 class="pics">trajes</h1>
-                <h2>Vista-se para ser notícia. Inspire-se no seu personagem favorito ou nos anos 2000 e lembre-se: todos os olhos estarão em você.</h2>
-                <br/>
-                <h1 class="parties">festa</h1>
-                <h2>Quer fazer parte do próximo escândalo? <a href="#rsvp">CLIQUE AQUI</a> para confirmar sua presença até 20/12.</h2>
-                <br/>
-                <h1 class="confirmed">presenças confirmadas</h1>
-                
+                    <h1 class="gossip">fofoca</h1>
+                    <h2>Notícias sobre a festa em primeira mão!</h2>
+                    <br/>
+                    <h1 class="dresscode">trajes</h1>
+                    <h2>Vista-se para ser notícia. Inspire-se no seu personagem favorito ou nos anos 2000.</h2>
+                    <br/>
+                    <h1 class="party">festa</h1>
+                    <h2>Quer fazer parte do próximo escândalo? <a href="#rsvp">CLIQUE AQUI</a> para confirmar sua presença até 20/12.</h2>
+                    <br/>
+                </div>
+                <div class="sidebar-guests">
+                    <h1 class="confirmed">presenças confirmadas</h1>
+                    <div class="confirmed-guests">
+                                <div class="guest">
+                                    <img src="images/fernanda.jpeg" alt="Blair">
+                                    <span>Blair</span>
+                                </div>
+
+                                <div class="guest">
+                                    <img src="images/fernanda.jpeg" alt="Serena">
+                                    <span>Serena</span>
+                                </div>
+
+                                <div class="guest">
+                                    <img src="images/fernanda.jpeg" alt="Chuck">
+                                    <span>Chuck</span>
+                                </div>
+
+                                <div class="guest">
+                                    <img src="images/fernanda.jpeg" alt="Nate">
+                                    <span>Nate</span>
+                                </div>
+                    </div>
+                </div>
             </div>
-                <div class="post flex column">
-                    <h1 class="title">The last scandal of my 20s</h1>
-                    <img class="image" src="images/fernanda.jpeg"/>
+                <div class="post flex column flex-2">
+                    <h1 class="title text-center">The last scandal of my 20s</h1>
+                    <div class="text-center">
+                    <img class="image " src="images/fernanda.jpeg"/></div>
                     <p>Hey, Upper East Siders!</p>
-                    <p>Aqui é a Gossip Girl. E eu tenho uma notícia bombástica: uma das nossas socialites favoritas, Fernanda, está prestes a completar vinte e nove anos! E, como vocês sabem, uma ocasião dessas não poderia passar despercebida. No dia 09 de janeiro, os holofotes estarão todos voltados para ela e apenas alguns sortudos terão o privilégio de testemunhar tudo de perto. Apenas uma coisa é certa: você não vai querer ouvir essa história pela boca de outra pessoa.</p>
+                    <p>Aqui é a Gossip Girl. E eu tenho uma notícia bombástica: uma das nossas socialites favoritas, Fernanda, está prestes a completar vinte e nove anos! E, como vocês sabem, uma ocasião dessas não poderia passar despercebida. No dia 09 de janeiro, os holofotes estarão todos voltados para ela e apenas alguns sortudos terão o privilégio de testemunhar tudo de perto. Quem vai roubar a cena? Quais segredos serão revelados? E quem dará o que falar na manhã seguinte? Apenas uma coisa é certa: você não vai querer ouvir essa história pela boca de outra pessoa.</p>
                     <p>You know you love me,</p>
                     <p class="xoxo">xo xo GOSSIP GIRL.</p>
             </div>
         </section>
-        <div class="confirmed-guests">
-                    <div class="guest">
-                        <img src="images/fernanda.jpeg" alt="Blair">
-                        <span>Blair</span>
-                    </div>
+                
 
-                    <div class="guest">
-                        <img src="images/fernanda.jpeg" alt="Serena">
-                        <span>Serena</span>
-                    </div>
-
-                    <div class="guest">
-                        <img src="images/fernanda.jpeg" alt="Chuck">
-                        <span>Chuck</span>
-                    </div>
-
-                    <div class="guest">
-                        <img src="images/fernanda.jpeg" alt="Nate">
-                        <span>Nate</span>
-                    </div>
-                </div>
         <section class="spotted-scene" id="spotted">
-            <div class="spotted-card">
+            <article class="spotted-card">
+
+                <div class="spotted-banner">
+                    Exclusive News
+                </div>
+
                 <header class="spotted-header">
-                    <span class="spotted-cutout">Spotted!</span>
-                    <span class="spotted-exclusive">
-                        exclusive<br>
-                        <strong>party details</strong>
-                    </span>
+                    <h2 class="spotted-title">Spotted!</h2>
                 </header>
 
-                <div class="spotted-detail">
-                    <span class="spotted-icon"></span>
-                    <div>
-                        <span class="spotted-label">QUANDO</span>
-                        <span>09 de janeiro de 2027</span>
-                    </div>
-                </div>
+                <h3 class="spotted-headline">
+                    The social event of the season
+                </h3>
 
-                <div class="spotted-detail">
-                    <span class="spotted-icon">★</span>
-                    <div>
-                        <span class="spotted-label">QUAL HORÁRIO</span>
-                        <span>18h00</span>
-                    </div>
-                </div>
-
-                <div class="spotted-detail">
-                    <span class="spotted-icon">★</span>
-                    <div>
-                        <span class="spotted-label">ONDE</span>
-                        <span>Av. Marechal Castelo Branco, número 265 - JK/Contagem</span>
-                        <br/>
-                        <span>Salão de Festas da Torre E</span>
-                    </div>
-                </div>
-
-                <p class="spotted-signature">
-                    See you there.
+                <p class="spotted-intro">
+                    Minhas fontes confirmaram...
                 </p>
-            </div>
-        </section>
-        <section class="dress-code-scene" id="dress-code">
-            <p class="dress-code-intro">
-                A little inspiration from the Upper East Side.
-            </p>
 
-            <div class="dress-code-collage">
+                <div class="spotted-details">
+
+                    <div class="spotted-datetime">
+                        <span class="spotted-date">09 JAN</span>
+                        <span class="spotted-time">18H00</span>
+                    </div>
+
+                    <div class="spotted-location">
+                        <span class="spotted-label">Location</span>
+
+                        <span class="spotted-address">
+                            Av. Marechal Castelo Branco, 265
+                            <br/>Salão de Festas da Torre E</span>
+                        </span>
+                    </div>
+
+                </div>
+
+                <footer class="spotted-signature">
+                    See you there.
+                </footer>
+
+            </article>
+        </section>
+                
+        
+        <section class="dresscode-scene" id="dresscode">
+            <div class="dresscode-collage">
+                <span class="dresscode-intro">
+                    A little inspiration from the Upper East Side.
+                </span>
                 <img class="dress-photo photo-1"
                     src="images/dress-1.jpg" alt="Inspiração de traje 1">
 
@@ -289,88 +168,96 @@
 
                 <img class="dress-photo photo-6"
                     src="images/dress-6.jpg" alt="Inspiração de traje 6">
-
             </div>
-
         </section>
+
         <section class="rsvp-scene" id="rsvp">
             <div class="rsvp-window">
                 <div class="rsvp-body">
-                    <h2 class="rsvp-heading">
-                        <span class="rsvp-cutout">RSVP ♡</span>
-                        <span class="rsvp-note">
-                            confirme<br>
-                            <strong>sua presença</strong>
+
+                    <header class="rsvp-heading">
+                        <span class="rsvp-exclusive">
+                            By invitation only
                         </span>
-                    </h2>
+
+                        <h2 class="rsvp-title">The Guest List</h2>
+
+                        <span class="rsvp-subtitle">
+                            Your presence is requested.
+                        </span>
+                    </header>
 
                     <form class="rsvp-form" id="rsvp-form">
+                        <label class="rsvp-label" for="guest-name">
+                            Nome
+                        </label>
 
-                        <div class="rsvp-field">
-                            <span class="rsvp-star"></span>
+                        <input
+                            id="guest-name"
+                            name="nome"
+                            type="text"
+                            placeholder="Seu nome"
+                            autocomplete="name"
+                            required
+                        >
 
-                            <div>
-                                <label class="rsvp-label" for="guest-name">
-                                    Seu nome
-                                </label>
+                        <fieldset>
+                            <legend class="rsvp-sr-only">
+                                Você vai?
+                            </legend>
 
+                            <label class="rsvp-option">
                                 <input
-                                    id="guest-name"
-                                    name="nome"
-                                    type="text"
-                                    placeholder="Digite seu nome"
-                                    autocomplete="name"
+                                    type="radio"
+                                    name="presenca"
+                                    value="Sim"
                                     required
                                 >
-                            </div>
-                        </div>
+                                Sim, estarei lá! ♡
+                            </label>
 
-                        <div class="rsvp-field">
-                            <span class="rsvp-star"></span>
-
-                            <fieldset>
-                                <legend>Você vai?</legend>
-
-                                <label class="rsvp-option">
-                                    <input
-                                        type="radio"
-                                        name="presenca"
-                                        value="Sim"
-                                        required
-                                    >
-                                    Sim, estarei lá! ♡
-                                </label>
-
-                                <label class="rsvp-option">
-                                    <input
-                                        type="radio"
-                                        name="presenca"
-                                        value="Não"
-                                    >
-                                    Não poderei ir :(
-                                </label>
-                            </fieldset>
-                        </div>
+                            <label class="rsvp-option">
+                                <input
+                                    type="radio"
+                                    name="presenca"
+                                    value="Não"
+                                >
+                                Não poderei ir :(
+                            </label>
+                        </fieldset>
 
                         <button class="rsvp-submit" type="submit">
-                            Enviar resposta
+                            Enviar
                         </button>
-
-                        <p
-                            class="rsvp-status"
-                            id="rsvp-status"
-                            role="status"
-                        ></p>
 
                     </form>
 
-                    <p class="rsvp-signature">
-                        You're on the list?
+                    <p class="rsvp-deadline">
+                        Confirme sua presença até 20/12.
                     </p>
-
                 </div>
             </div>
         </section>
+        <div class="rsvp-toast" id="rsvp-toast" hidden>
+            <div class="toast-header">
+                <span>♛ Gossip Girl — New Message</span>
+                <button
+                    id="toast-close"
+                    type="button"
+                    aria-label="Fechar notificação"
+                >×</button>
+            </div>
+
+            <div class="toast-body" role="status" aria-live="polite">
+                <span class="toast-icon" id="toast-icon"></span>
+
+                <div class="toast-content">
+                    <strong id="toast-title"></strong>
+                    <p id="toast-message"></p>
+                </div>
+            </div>
+        </div>
+        
         <script src="rsvp.js"></script>
     </body>
 </html>

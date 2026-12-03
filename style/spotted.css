@@ -1,82 +1,245 @@
 .spotted-scene {
     box-sizing: border-box;
-    padding: 0 20px;
+    padding: 25px 15px;
     scroll-margin-top: 20px;
 }
 
 .spotted-card {
+    --spotted-color: #A34E3D;
+
     box-sizing: border-box;
     max-width: 620px;
     margin: auto;
-    padding: 20px;
-    background: #fff;
-    color: #202020;
-    font-family: Tahoma, Arial, sans-serif;
-    border-radius: 20px;
-    margin-top: 10px;
-}
+    padding: clamp(18px, 5vw, 30px);
 
-.spotted-header {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    margin-bottom: 15px;
-}
+    background-color: #fff;
+    color: #171717;
 
-.spotted-cutout {
-    color: #000;
-    padding: 6px 14px;
-    font: italic 22px Georgia, serif;
-    transform: rotate(-5deg);
+    font-family: Georgia, serif;
+
+    transform: rotate(-2deg);
+
     clip-path: polygon(
-        1% 5%, 12% 2%, 25% 5%, 42% 0,
-        62% 4%, 80% 1%, 98% 5%, 100% 90%,
-        84% 98%, 66% 94%, 48% 100%, 20% 95%, 0 99%
+        0% 1%,
+        10% 2%,
+        22% 0%,
+        36% 1.5%,
+        50% 0.5%,
+        65% 2%,
+        80% 0%,
+        90% 1%,
+        100% 0%,
+        99% 30%,
+        100% 60%,
+        99% 99%,
+        88% 98%,
+        75% 100%,
+        60% 98%,
+        45% 99%,
+        30% 98%,
+        15% 100%,
+        0% 99%
     );
 }
 
-.spotted-exclusive {
-    font: italic 10px Georgia, serif;
+.spotted-banner {
+    padding: 5px 8px;
+
+    background-color: #171717;
+    color: #fff;
+
     text-align: center;
-    transform: rotate(4deg);
+    text-transform: uppercase;
+
+    font: 9px 'Poppins', sans-serif;
+    letter-spacing: 3px;
+}
+
+.spotted-header {
+    padding: 8px 0;
+    border-bottom: 3px double #171717;
+    text-align: center;
+}
+
+.spotted-title {
+    margin: 0;
+    font: italic 22px Georgia, serif;
+}
+
+.spotted-headline {
+    margin: 12px 0 0;
+
+    font: bold 10px Georgia, serif;
+    text-align: center;
 }
 
 .spotted-intro {
-    font: italic 10px Georgia, serif;
+    margin: 8px 0 15px;
+
+    color: #555;
+    font: italic 8px Georgia, serif;
     text-align: center;
-    margin: 15px 0;
 }
 
-.spotted-detail {
-    display: flex;
+.spotted-details {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
     align-items: center;
-    gap: 10px;
-    padding: 12px 0;
-    border-top: 1px dashed #aaa;
-    font-size: 8px;
-
+    gap: 12px;
 }
 
-.spotted-icon {
+.spotted-datetime {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+
+    padding: 12px 8px;
+
+    background-color: #171717;
+    color: #fff;
+}
+
+.spotted-date {
+    font: 24px Georgia, serif;
+    white-space: nowrap;
+}
+
+.spotted-time {
     color: #CA857A;
-    font-size: 16px;
+    font: bold 12px 'Poppins', sans-serif;
+    letter-spacing: 2px;
+}
+
+.spotted-location {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
 }
 
 .spotted-label {
-    display: block;
-    color: #CA857A;
-    font-size: 8px;
-    font-weight: bold;
-    letter-spacing: 1px;
-    margin-bottom: 4px;
+    color: var(--spotted-color);
+
+    font: bold 9px 'Poppins', sans-serif;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.spotted-address {
+    font: 10px 'Poppins', sans-serif;
+    line-height: 1.5;
 }
 
 .spotted-signature {
-    border-top: 1px dashed #aaa;
+    margin-top: 15px;
     padding-top: 12px;
-    margin: 0;
+
+    border-top: 1px dashed #888;
+
+    color: var(--spotted-color);
     text-align: right;
-    color: #2479bd;
     font: italic 10px Georgia, serif;
+}
+
+@media (max-width: 420px) {
+    .spotted-card {
+        padding: 18px;
+    }
+
+    .spotted-title {
+        font-size: 34px;
+    }
+
+    .spotted-headline {
+        font-size: 14px;
+    }
+
+    .spotted-date {
+        font-size: 20px;
+    }
+
+    .spotted-time {
+        font-size: 10px;
+    }
+
+    .spotted-address {
+        font-size: 10px;
+    }
+
+    .spotted-banner {
+        font-size: 8px;
+        letter-spacing: 2px;
+    }
+
+    .spotted-signature {
+        font-size: 13px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .spotted-scene {
+        margin: 60px auto;
+    }
+
+    .spotted-card {
+        max-width: 800px;
+        padding: 40px;
+    }
+
+    .spotted-banner {
+        padding: 10px;
+        font-size: 12px;
+        letter-spacing: 5px;
+    }
+
+    .spotted-header {
+        padding: 15px 0;
+    }
+
+    .spotted-title {
+        font-size: 64px;
+    }
+
+    .spotted-headline {
+        font-size: 26px;
+        margin-top: 20px;
+    }
+
+    .spotted-intro {
+        font-size: 16px;
+        margin: 15px 0 25px;
+    }
+
+    .spotted-details {
+        gap: 30px;
+    }
+
+    .spotted-datetime {
+        padding: 25px 15px;
+        gap: 10px;
+    }
+
+    .spotted-date {
+        font-size: 40px;
+    }
+
+    .spotted-time {
+        font-size: 18px;
+    }
+
+    .spotted-label {
+        font-size: 13px;
+    }
+
+    .spotted-address {
+        font-size: 18px;
+    }
+
+    .spotted-signature {
+        margin-top: 25px;
+        padding-top: 20px;
+        font-size: 22px;
+    }
 }

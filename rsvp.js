@@ -1,49 +1,78 @@
-
 const form = document.getElementById('rsvp-form');
-const button = document.getElementById('rsvp-submit');
-const feedback = document.getElementById('rsvp-feedback');
+const submitButton = form.querySelector('button[type="submit"]');
+
+const toast = document.getElementById('rsvp-toast');
+const toastTitle = document.getElementById('toast-title');
+const toastMessage = document.getElementById('toast-message');
+const toastIcon = document.getElementById('toast-icon');
+const toastClose = document.getElementById('toast-close');
+
+let toastTimeout;
+
+function hideToast() {
+    clearTimeout(toastTimeout);
+    toast.hidden = true;
+}
+
+function showToast(success) {
+    clearTimeout(toastTimeout);
+
+    toast.classList.toggle('success', success);
+    toast.classList.toggle('error', !success);
+
+    toastIcon.textContent = success ? '✓' : '!';
+
+    toastTitle.textContent = success
+        ? "You're on the list!"
+        : 'Oops... Scandal alert!';
+
+    toastMessage.textContent = success
+        ? 'Sua resposta foi registrada com sucesso.'
+        : 'Não foi possível registrar sua resposta. Tente novamente.';
+
+    toast.hidden = false;
+    toastTimeout = setTimeout(hideToast, 8000);
+}
+
+toastClose.addEventListener('click', hideToast);
 
 form.addEventListener('submit', async (event) => {
-  event.preventDefault();
+    event.preventDefault();
 
-  const dados = Object.fromEntries(
-    new FormData(form)
-  );
+    hideToast();
 
-  button.disabled = true;
-  button.textContent = 'Enviando...';
-  feedback.textContent = '';
+    const formData = new FormData(form);
 
-  try {
-    const response = await fetch('/api/rsvp', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify(dados)
-    });
+    const nome = formData.get('nome');
+    const presenca = formData.get('presenca');
 
-    const resultado = await response.json();
+    submitButton.disabled = true;
 
-    if (!response.ok || !resultado.success) {
-      throw new Error('Erro ao enviar');
+    try {
+        const response = await fetch('/api/rsvp', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                nome,
+                presenca
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            throw new Error('Erro ao enviar resposta');
+        }
+
+        form.reset();
+        showToast(true);
+
+    } catch (error) {
+        showToast(false);
+
+    } finally {
+        submitButton.disabled = false;
     }
-
-    feedback.textContent =
-      'Resposta registrada!';
-
-    feedback.className = 'rsvp-success';
-
-    form.reset();
-
-  } catch (error) {
-    feedback.textContent =
-      'Não foi possível enviar. Tente novamente.';
-
-    feedback.className = 'rsvp-error';
-
-  } finally {
-    button.disabled = false;
-    button.textContent = 'Enviar resposta';
-  }
 });

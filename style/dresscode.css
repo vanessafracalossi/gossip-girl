@@ -1,47 +1,17 @@
-.dress-code-scene {
+.dresscode-scene {
     box-sizing: border-box;
     max-width: 620px;
+    margin-inline: auto;
     color: #fff;
     scroll-margin-top: 20px;
 }
 
-.dress-code-title {
-    font: italic 28px Georgia, serif;
-    color: #F5F8D1;
-    text-shadow: 0 0 4px #BFC477;
-    text-align: center;
-    margin-bottom: 10px;
-}
-
-.dress-code-intro {
-    font-size: 10px;
-    text-align: center;
-    margin-bottom: 20px;
-}
-
-.dress-code-collage {
+.dresscode-collage {
     position: relative;
     isolation: isolate;
     width: 100%;
     aspect-ratio: 340 / 405;
     margin: auto;
-}
-
-.dress-code-palette {
-    position: absolute;
-    top: 2%;
-    left: 23%;
-    display: flex;
-    gap: 5px;
-    z-index: 10;
-}
-
-.dress-code-palette span {
-    display: block;
-    width: clamp(12px, 4vw, 22px);
-    aspect-ratio: 1;
-    border: 1px solid #ffffff40;
-    border-radius: 50%;
 }
 
 .dress-photo {
@@ -101,7 +71,7 @@
     z-index: 5;
 }
 
-.dress-code-signature {
+.dresscode-signature {
     font: italic 14px Georgia, serif;
     color: #F5F8D1;
     text-align: right;
@@ -109,23 +79,62 @@
 }
 
 @media (max-width: 420px) {
-    .dress-code-scene {
+    .dresscode-scene {
         padding: 10px;
     }
 
-    .dress-code-title {
+    .dresscode-title {
         font-size: 22px;
     }
 
-    .dress-code-intro {
+    .dresscode-intro {
         font-size: 8px;
     }
 
-    .dress-code-palette {
+    .dresscode-palette {
         gap: 4px;
     }
 
-    .dress-code-signature {
+    .dresscode-signature {
         font-size: 12px;
+    }
+}
+
+.dresscode-intro {
+    position: absolute;
+    top: 4%;
+    left: 10%;
+    display: flex;
+    gap: 5px;
+    z-index: 10;
+    color: #F5F8D1;
+    text-shadow: 0 0 4px #BFC477;
+    font-size: 10px;
+}
+
+.dress-code-palette span {
+    display: block;
+    width: clamp(12px, 4vw, 22px);
+    aspect-ratio: 1;
+    border: 1px solid #ffffff40;
+    border-radius: 50%;
+}
+
+@media (min-width: 1024px) {
+    .dresscode-scene {
+        width: 100%;
+        max-width: 950px;
+        margin: 60px auto;
+    }
+
+    .dresscode-intro {
+        font-size: 20px;
+        line-height: 1.6;
+        text-align: center;
+        margin-bottom: 25px;
+    }
+
+    .dress-photo {
+        box-shadow: 0 0 15px #0008;
     }
 }

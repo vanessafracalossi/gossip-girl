@@ -1,0 +1,183 @@
+.post {
+    background-color: white;
+    border-radius: 20px;
+    padding: 15px;
+
+    .image {
+        width: 170px;
+        margin-top: 8px;
+    }
+}
+
+.sidebar {
+    font-weight: 300;
+    letter-spacing: -0.5px;
+    color: white;
+    font-size: 10px !important;
+    
+    .welcome {
+        color: #319ed3;
+        text-shadow: 0 0 4px #319ed380;
+    }                
+}
+
+.sidebar-guests {
+    margin-top: 15px;
+}
+
+.gossip {
+    color: #CA857A;
+    text-shadow: 0 0 4px #A34E3D;
+}
+
+.dresscode {
+    color: #F5F8D1;
+    text-shadow: 0 0 4px #BFC477;
+}
+
+.party {
+    color: #C67C99;
+    text-shadow: 0 0 4px #A33D69;
+}
+
+.confirmed {
+    color: #89985C;
+    text-shadow: 0 0 4px #4D5C28;
+}
+
+.xoxo {
+    color: #319ed3;
+    text-align: right;
+}
+
+.confirmed-guests {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    margin-top: 10px;
+    width: 100%;
+    max-width: 160px;
+}
+
+.guest {
+    position: relative;
+    box-sizing: border-box;
+    width: 45px;
+    aspect-ratio: 1;
+    background-color: #BFC477;
+    border-radius: 50%;
+    box-shadow: 0 0 4px #4D5C2880;
+    overflow: hidden;
+}
+
+.guest img {
+    position: absolute;
+    top: 7%;
+    left: 10%;
+    width: 80%;
+    height: 72%;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.guest span {
+    position: absolute;
+    bottom: 4%;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    color: #252525;
+    font-family: 'Poppins', sans-serif;
+    font-size: 7px;
+    font-weight: bold;
+    letter-spacing: 0;
+    line-height: 1;
+}
+
+@media (min-width: 1024px) {
+
+    #welcome {
+        display: grid;
+        grid-template-columns: 200px minmax(0, 1fr) 180px;
+        align-items: start;
+        gap: 30px;
+
+        max-width: 1100px;
+        margin: 0 auto;
+    }
+
+    .sidebar {
+        display: contents;
+    }
+
+    /* Menu esquerdo */
+
+    .sidebar-menu {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .sidebar-menu h1,
+    .sidebar-guests h1 {
+        font-size: 24px;
+    }
+
+    .sidebar-menu h2 {
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    /* Post central */
+
+    .post {
+        grid-column: 2;
+        grid-row: 1;
+
+        min-width: 0;
+        padding: 25px;
+    }
+
+    .post .title {
+        font-size: 24px;
+    }
+
+    .post .image {
+        width: 100%;
+        max-width: 350px;
+        margin-top: 15px;
+    }
+
+    .post p {
+        font-size: 13px;
+        line-height: 1.8;
+    }
+
+    /* Convidados à direita */
+
+    .sidebar-guests {
+        grid-column: 3;
+        grid-row: 1;
+
+        margin-top: 0;
+        text-align: center;
+    }
+
+    .confirmed-guests {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        gap: 15px;
+
+        width: 100%;
+        max-width: none;
+        margin-top: 20px;
+    }
+
+    .guest {
+        width: 80px;
+    }
+
+    .guest span {
+        font-size: 11px;
+    }
+}
