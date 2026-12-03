@@ -1,7 +1,7 @@
 .dresscode-scene {
     box-sizing: border-box;
+    width: 100%;
     max-width: 620px;
-    margin-inline: auto;
     color: #fff;
     scroll-margin-top: 20px;
 }
@@ -10,8 +10,20 @@
     position: relative;
     isolation: isolate;
     width: 100%;
-    aspect-ratio: 340 / 405;
+    aspect-ratio: 360 / 650;
     margin: auto;
+}
+
+.dresscode-intro {
+    position: absolute;
+    top: 1%;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    z-index: 10;
+    color: #F5F8D1;
+    text-shadow: 0 0 4px #BFC477;
+    font-size: 10px;
 }
 
 .dress-photo {
@@ -20,121 +32,130 @@
     object-fit: cover;
     object-position: center;
     background-color: #252525;
-    box-shadow: 0 0 5px #0008;
+    box-shadow: 0 0 8px #000a;
 }
 
+/* Jeans e colares de pérolas */
 .photo-1 {
-    top: 11%;
-    left: 4%;
-    width: 63%;
-    height: 35%;
+    top: 6.15%;
+    left: 2.8%;
+    width: 30.5%;
+    height: 34.6%;
     z-index: 1;
 }
 
+/* Blazer e gravata — fundo vermelho */
 .photo-2 {
-    top: 1%;
-    right: 4%;
-    width: 29%;
-    height: 36%;
+    top: 4.9%;
+    left: 34.7%;
+    width: 35%;
+    height: 26.9%;
+    object-position: center bottom;
     z-index: 2;
 }
 
+/* Blusa preta e saia de paetês */
 .photo-3 {
-    top: 54%;
-    left: 4%;
-    width: 32%;
-    height: 33%;
+    top: 42.15%;
+    left: 3.9%;
+    width: 30.5%;
+    height: 25.4%;
+    object-position: center bottom;
     z-index: 2;
 }
 
+/* Blazer vinho e meia-calça branca */
 .photo-4 {
-    top: 37%;
-    right: 4%;
-    width: 29%;
-    height: 37%;
-    z-index: 3;
-}
-
-.photo-5 {
-    bottom: 2%;
-    right: 4%;
-    width: 48%;
-    height: 27%;
+    top: 62.6%;
+    left: 35.3%;
+    width: 33.3%;
+    height: 24.6%;
     z-index: 4;
 }
 
+/* Luvas transparentes com brilho */
+.photo-5 {
+    top: 10%;
+    right: 2.8%;
+    width: 26.4%;
+    height: 29.8%;
+    z-index: 1;
+}
+
+/* Blazer preto e calça brilhante */
 .photo-6 {
-    top: 40%;
-    left: 29%;
-    width: 43%;
-    height: 39%;
+    top: 41.4%;
+    right: 2.8%;
+    width: 28.6%;
+    height: 35.2%;
+    z-index: 2;
+}
+
+/* Casaco azul — destaque central */
+.photo-7 {
+    top: 33.85%;
+    left: 31.9%;
+    width: 38.6%;
+    height: 26.8%;
     z-index: 5;
 }
 
-.dresscode-signature {
-    font: italic 14px Georgia, serif;
-    color: #F5F8D1;
-    text-align: right;
-    margin-top: 15px;
+/* Casaco branco */
+.photo-8 {
+    top: 69.2%;
+    left: 2.5%;
+    width: 34.7%;
+    height: 28.8%;
+    object-position: center bottom;
+    z-index: 3;
 }
+
+/* Vestido preto brilhante */
+.photo-9 {
+    top: 78%;
+    right: 2.8%;
+    width: 28.3%;
+    height: 20.5%;
+    z-index: 3;
+}
+
+/* Mobile */
 
 @media (max-width: 420px) {
     .dresscode-scene {
         padding: 10px;
     }
 
-    .dresscode-title {
-        font-size: 22px;
-    }
-
     .dresscode-intro {
         font-size: 8px;
     }
-
-    .dresscode-palette {
-        gap: 4px;
-    }
-
-    .dresscode-signature {
-        font-size: 12px;
-    }
 }
 
-.dresscode-intro {
-    position: absolute;
-    top: 4%;
-    left: 0%;
-    display: flex;
-    gap: 5px;
-    z-index: 10;
-    color: #F5F8D1;
-    text-shadow: 0 0 4px #BFC477;
-    font-size: 10px;
-}
-
-.dress-code-palette span {
-    display: block;
-    width: clamp(12px, 4vw, 22px);
-    aspect-ratio: 1;
-    border: 1px solid #ffffff40;
-    border-radius: 50%;
-}
+/* Desktop */
 
 @media (min-width: 1024px) {
     .dresscode-scene {
-        width: 100%;
         max-width: 950px;
         margin: 60px auto;
     }
 
     .dresscode-intro {
         font-size: 20px;
-        line-height: 1.6;
-        text-align: center;
-        margin-bottom: 25px;
     }
 
     .dress-photo {
-        box-shadow: 0 0 15px #0008;
+        box-shadow: 0 0 15px #000a;
+    }
+}
+
+.dress-photo {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .dress-photo:hover {
+        transform: scale(1.05);
+        z-index: 20;
+        box-shadow: 0 8px 25px #000c;
     }
 }
