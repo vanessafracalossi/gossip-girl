@@ -103,7 +103,7 @@
 .dresscode-intro {
     position: absolute;
     top: 4%;
-    left: 10%;
+    left: 0%;
     display: flex;
     gap: 5px;
     z-index: 10;
