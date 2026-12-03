@@ -47,6 +47,7 @@ form.addEventListener('submit', async (event) => {
     const presenca = formData.get('presenca');
 
     submitButton.disabled = true;
+    setLoading(form, true);
 
     try {
         const response = await fetch('/api/rsvp', {
@@ -74,5 +75,15 @@ form.addEventListener('submit', async (event) => {
 
     } finally {
         submitButton.disabled = false;
+        setLoading(form, false);
     }
 });
+
+function setLoading(form, loading) {
+    form.classList.toggle('is-loading', loading);
+    form.setAttribute('aria-busy', String(loading));
+
+    form.querySelectorAll('input, button').forEach(element => {
+        element.disabled = loading;
+    });
+}
