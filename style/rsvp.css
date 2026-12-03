@@ -1,0 +1,93 @@
+.rsvp-scene {
+    box-sizing: border-box;
+    scroll-margin-top: 20px;
+    padding: 50px 20px;
+}
+.rsvp-window, .rsvp-window * { box-sizing: border-box; }
+.rsvp-window {
+    max-width: 620px;
+    margin: auto;
+    background: #f4f4f4;
+    color: #202020;
+    border-radius: 24px;
+    font-family: Tahoma, Arial, sans-serif;
+}
+.rsvp-bar, .rsvp-envelope { display: none; }
+.rsvp-body { 
+    margin-top: 10px !important; 
+    margin: auto;
+    padding: 20px; }
+.rsvp-heading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    margin: 0;
+    padding: 8px 0 24px;
+    border-bottom: 1px dashed #aaa;
+}
+.rsvp-cutout {
+    color: #000;
+    font: italic 22px Georgia, serif;
+    transform: rotate(-5deg);
+    white-space: nowrap;
+}
+.rsvp-note {
+    color: #000;
+    font: italic 10px Georgia, serif;
+    text-align: center;
+}
+.rsvp-field {
+    display: grid;
+    grid-template-columns: 16px minmax(0, 1fr);
+    gap: 10px;
+    padding: 16px 0;
+    border-bottom: 1px dashed #aaa;
+}
+.rsvp-star { color: #C67C99; font-size: 17px; align-self: center; }
+.rsvp-label, .rsvp-form legend {
+    display: block;
+    color: #C67C99;
+    font: bold 8px Tahoma, Arial, sans-serif;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin: 0 0 8px;
+    padding: 0;
+}
+.rsvp-form input[type=text] {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    padding: 7px 8px;
+    border: 1px solid #bbb;
+    border-radius: 4px;
+    background: #fff;
+    color: #202020;
+    font: 8px Tahoma, Arial, sans-serif;
+}
+.rsvp-form fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.rsvp-option { display: flex; align-items: center; gap: 7px; margin: 8px 0; cursor: pointer; font-size: 10px; }
+.rsvp-option input { accent-color: #C67C99; width: 14px; height: 14px; margin: 0; flex-shrink: 0; }
+.rsvp-submit {
+    display: block;
+    margin: 18px auto 0;
+    padding: 9px 18px;
+    max-width: 100%;
+    border: 1px solid #C67C99;
+    border-radius: 5px;
+    color: #C67C99;
+    font: bold 11px Tahoma, Arial, sans-serif;
+    cursor: pointer;
+}
+.rsvp-submit:hover { background: #C67C99; }
+.rsvp-submit:active { transform: translateY(1px); }
+.rsvp-submit:disabled { opacity: .6; cursor: wait; }
+.rsvp-window :focus-visible { outline: 2px solid #2479bd; outline-offset: 3px; }
+.rsvp-status { text-align: center; font-size: 10px; margin: 12px 0 0; overflow-wrap: anywhere; }
+.rsvp-status:empty { display: none; }
+.rsvp-signature { margin: 16px 0 0; text-align: right; color: #1685ce; font: italic 10px Georgia, serif; }
+@media (max-width: 420px) {
+    .rsvp-heading { gap: 14px; }
+    .rsvp-cutout { font-size: 22x; }
+    .rsvp-note { font-size: 10px; }
+}

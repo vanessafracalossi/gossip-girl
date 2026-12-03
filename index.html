@@ -6,80 +6,74 @@
         <meta property="og:title" content="Gossip Girl - New Message"/>
         <meta property="og:image" content="https://blog-gossip-girl.vercel.app/images/sms.jpg"/>
         <meta property="og:url" content="https://blog-gossip-girl.vercel.app/"/>
-        <meta property="og:image:type" content="image/png" />
-  </head>
+        <meta property="og:image:type" content="image/jpg" />  
 
         <title>Gossip Girl</title>
         <style>
             @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300&display=swap');
 
+           html {
+                margin: 0;
+                min-height: 100%;
+                background-color: #000;
+            }
+
             body {
                 margin: 0;
                 min-height: 100vh;
-                background-image: url('images/background.png');
-                background-size: cover;
+                box-sizing: border-box;
+
+                background-image: url('images/background.jpeg');
+                background-size: 100% auto;
                 background-position: center top;
                 background-repeat: no-repeat;
-                padding: 210px 10px 10px;
-            }
+                background-color: #000;
 
-            @media (max-width: 768px) {
-                body {
-                    background-image: url('./images/background-mobile.png');
-                    background-size: cover;
-                    font-family: Arial, Helvetica, sans-serif;
-                    font-size: 10px;
-                }
+                padding: 100px 10px 0;
+                font-family: 'Poppins', sans-serif;
             }
 
             .post {
                 background-color: white;
                 border-radius: 20px;
                 padding: 15px;
-                width: 250px;
 
                 .image {
-                    width: 200px;
-                    border-radius: 5px;
+                    width: 170px;
+                    margin-top: 8px;
                 }
             }
 
             .sidebar {
-                font-family: 'Poppins', sans-serif;
                 font-weight: 300;
                 letter-spacing: -0.5px;
                 color: white;
                 font-size: 10px !important;
                 
                 .welcome {
-                    font-size: 15px !important;
                     color: #319ed3;
                     text-shadow: 0 0 4px #319ed380;
-                }
+                }                
+            }
 
-                .gossip {
-                    font-size: 15px !important;
-                    color: #CA857A;
-                    text-shadow: 0 0 4px #A34E3D;
-                }
+            .gossip {
+                color: #CA857A;
+                text-shadow: 0 0 4px #A34E3D;
+            }
 
-                .pics {
-                    font-size: 15px !important;
-                    color: #F5F8D1;
-                    text-shadow: 0 0 4px #BFC477;
-                }
+            .pics {
+                color: #F5F8D1;
+                text-shadow: 0 0 4px #BFC477;
+            }
 
-                .parties {
-                    font-size: 15px !important;
-                    color: #C67C99;
-                    text-shadow: 0 0 4px #A33D69;
-                }
+            .parties {
+                color: #C67C99;
+                text-shadow: 0 0 4px #A33D69;
+            }
 
-                .confirmed {
-                    font-size: 15px !important;
-                    color: #89985C;
-                    text-shadow: 0 0 4px #4D5C28;
-                }
+            .confirmed {
+                color: #89985C;
+                text-shadow: 0 0 4px #4D5C28;
             }
 
             .flex {
@@ -95,44 +89,288 @@
             }
 
             h1, h2 {
-                font-size: 10px !important;
                 margin: 0;
+            }
+
+            h1 {
+                font-size: 15px;
+            }
+
+            h2 {
+                font-size: 8px;
+            }
+
+            p {
+                margin-block-end: 0;
+                font-size: 8px;
             }
 
             .gap-10 {
                 gap: 10px;
             }
+
+            .xoxo {
+                color: #319ed3;
+                text-align: right;
+            }
+
+            .text-right {
+                text-align: right;
+            }
+
+            .flex-1 {
+                flex: 1;
+            }
+
+            .flex-2 {
+                flex: 2;
+            }
+
+            .confirmed-guests {
+                display: flex;
+                gap: 6px;
+                margin-top: 10px;
+                width: 100%;
+                max-width: 160px;
+            }
+
+            .guest {
+                position: relative;
+                box-sizing: border-box;
+                width: 45px;
+                aspect-ratio: 1;
+                background-color: #BFC477;
+                border-radius: 50%;
+                box-shadow: 0 0 4px #4D5C2880;
+                overflow: hidden;
+            }
+
+            .guest img {
+                position: absolute;
+                top: 7%;
+                left: 10%;
+                width: 80%;
+                height: 72%;
+                border-radius: 50%;
+                object-fit: cover;
+                object-position: center;
+            }
+
+            .guest span {
+                position: absolute;
+                bottom: 4%;
+                left: 0;
+                width: 100%;
+                text-align: center;
+                color: #252525;
+                font-family: 'Poppins', sans-serif;
+                font-size: 7px;
+                font-weight: bold;
+                letter-spacing: 0;
+                line-height: 1;
+            }
         </style>
+        <link rel="stylesheet" href="style/rsvp.css">
+        <link rel="stylesheet" href="style/spotted.css">
+        <link rel="stylesheet" href="style/dresscode.css">
     </head>
     <body>
-        <div class="flex gap-10">
+        <section class="flex gap-10" id="welcome">
             <div class="sidebar">
-                <h1 class="welcome">welcome</h1>
-                <h2>to Gossip Girl!
+                <h1 class="welcome">bem-vindo</h1>
+                <h2>ao Gossip Girl!
                     <br/>
-                    The Site ABOUT the Upper East Side, FOR the Upper East Side and BY the Upper East Side!
+                    Sua fonte exclusiva sobre a festa da Fernanda.
                 </h2>
                 <br/>
-                <h1 class="gossip">gossip</h1>
-                <h2>The latest "411" on all the in people.</h2>
+                <h1 class="gossip">fofoca</h1>
+                <h2>Minhas fontes confirmaram todas as informações do evento. <a href="#spotted">CLIQUE AQUI</a> para visualizar de forma exclusiva!</h2>
                 <br/>
-                <h1 class="pics">pics</h1>
-                <h2>See what the fashionistas of the UES are wearing.</h2>
+                <h1 class="pics">trajes</h1>
+                <h2>Vista-se para ser notícia. Inspire-se no seu personagem favorito ou nos anos 2000 e lembre-se: todos os olhos estarão em você.</h2>
                 <br/>
-                <h1 class="parties">parties</h1>
-                <h2>Your invitation was probably lost in the mail. CLICK HERE to see what you missed.</h2>
+                <h1 class="parties">festa</h1>
+                <h2>Quer fazer parte do próximo escândalo? <a href="#rsvp">CLIQUE AQUI</a> para confirmar sua presença até 20/12.</h2>
                 <br/>
-                <h1 class="confirmed">confirmed guests</h1>
+                <h1 class="confirmed">presenças confirmadas</h1>
+                
             </div>
                 <div class="post flex column">
-                    <img class="image align-center" src="images/fernanda.jpeg"/>
+                    <h1 class="title">The last scandal of my 20s</h1>
+                    <img class="image" src="images/fernanda.jpeg"/>
                     <p>Hey, Upper East Siders!</p>
-                    <p>Aqui é a Garota do Blog. E eu tenho uma notícia bombástica: uma das nossas socialites favoritas, Fernanda, está prestes a completar mais um ano de vida! E, como vocês sabem, uma ocasião dessas não poderia passar despercebida.</p>
-                    <p>Minhas fontes confirmaram:<br/>
-                       Dia 09 de janeiro, às 18h, na Av. Marechal Castelo Branco, 265.</p>
-                    <p>You know you love me.<br/>
-                       XOXO, Gossip Girl. </p>
+                    <p>Aqui é a Gossip Girl. E eu tenho uma notícia bombástica: uma das nossas socialites favoritas, Fernanda, está prestes a completar vinte e nove anos! E, como vocês sabem, uma ocasião dessas não poderia passar despercebida. No dia 09 de janeiro, os holofotes estarão todos voltados para ela e apenas alguns sortudos terão o privilégio de testemunhar tudo de perto. Apenas uma coisa é certa: você não vai querer ouvir essa história pela boca de outra pessoa.</p>
+                    <p>You know you love me,</p>
+                    <p class="xoxo">xo xo GOSSIP GIRL.</p>
             </div>
-        </div>
+        </section>
+        <div class="confirmed-guests">
+                    <div class="guest">
+                        <img src="images/fernanda.jpeg" alt="Blair">
+                        <span>Blair</span>
+                    </div>
+
+                    <div class="guest">
+                        <img src="images/fernanda.jpeg" alt="Serena">
+                        <span>Serena</span>
+                    </div>
+
+                    <div class="guest">
+                        <img src="images/fernanda.jpeg" alt="Chuck">
+                        <span>Chuck</span>
+                    </div>
+
+                    <div class="guest">
+                        <img src="images/fernanda.jpeg" alt="Nate">
+                        <span>Nate</span>
+                    </div>
+                </div>
+        <section class="spotted-scene" id="spotted">
+            <div class="spotted-card">
+                <header class="spotted-header">
+                    <span class="spotted-cutout">Spotted!</span>
+                    <span class="spotted-exclusive">
+                        exclusive<br>
+                        <strong>party details</strong>
+                    </span>
+                </header>
+
+                <div class="spotted-detail">
+                    <span class="spotted-icon"></span>
+                    <div>
+                        <span class="spotted-label">QUANDO</span>
+                        <span>09 de janeiro de 2027</span>
+                    </div>
+                </div>
+
+                <div class="spotted-detail">
+                    <span class="spotted-icon">★</span>
+                    <div>
+                        <span class="spotted-label">QUAL HORÁRIO</span>
+                        <span>18h00</span>
+                    </div>
+                </div>
+
+                <div class="spotted-detail">
+                    <span class="spotted-icon">★</span>
+                    <div>
+                        <span class="spotted-label">ONDE</span>
+                        <span>Av. Marechal Castelo Branco, número 265 - JK/Contagem</span>
+                        <br/>
+                        <span>Salão de Festas da Torre E</span>
+                    </div>
+                </div>
+
+                <p class="spotted-signature">
+                    See you there.
+                </p>
+            </div>
+        </section>
+        <section class="dress-code-scene" id="dress-code">
+            <p class="dress-code-intro">
+                A little inspiration from the Upper East Side.
+            </p>
+
+            <div class="dress-code-collage">
+                <img class="dress-photo photo-1"
+                    src="images/dress-1.jpg" alt="Inspiração de traje 1">
+
+                <img class="dress-photo photo-2"
+                    src="images/dress-2.jpg" alt="Inspiração de traje 2">
+
+                <img class="dress-photo photo-3"
+                    src="images/dress-3.jpg" alt="Inspiração de traje 3">
+
+                <img class="dress-photo photo-4"
+                    src="images/dress-4.jpg" alt="Inspiração de traje 4">
+
+                <img class="dress-photo photo-5"
+                    src="images/dress-5.jpg" alt="Inspiração de traje 5">
+
+                <img class="dress-photo photo-6"
+                    src="images/dress-6.jpg" alt="Inspiração de traje 6">
+
+            </div>
+
+        </section>
+        <section class="rsvp-scene" id="rsvp">
+            <div class="rsvp-window">
+                <div class="rsvp-body">
+                    <h2 class="rsvp-heading">
+                        <span class="rsvp-cutout">RSVP ♡</span>
+                        <span class="rsvp-note">
+                            confirme<br>
+                            <strong>sua presença</strong>
+                        </span>
+                    </h2>
+
+                    <form class="rsvp-form" id="rsvp-form">
+
+                        <div class="rsvp-field">
+                            <span class="rsvp-star"></span>
+
+                            <div>
+                                <label class="rsvp-label" for="guest-name">
+                                    Seu nome
+                                </label>
+
+                                <input
+                                    id="guest-name"
+                                    name="nome"
+                                    type="text"
+                                    placeholder="Digite seu nome"
+                                    autocomplete="name"
+                                    required
+                                >
+                            </div>
+                        </div>
+
+                        <div class="rsvp-field">
+                            <span class="rsvp-star"></span>
+
+                            <fieldset>
+                                <legend>Você vai?</legend>
+
+                                <label class="rsvp-option">
+                                    <input
+                                        type="radio"
+                                        name="presenca"
+                                        value="Sim"
+                                        required
+                                    >
+                                    Sim, estarei lá! ♡
+                                </label>
+
+                                <label class="rsvp-option">
+                                    <input
+                                        type="radio"
+                                        name="presenca"
+                                        value="Não"
+                                    >
+                                    Não poderei ir :(
+                                </label>
+                            </fieldset>
+                        </div>
+
+                        <button class="rsvp-submit" type="submit">
+                            Enviar resposta
+                        </button>
+
+                        <p
+                            class="rsvp-status"
+                            id="rsvp-status"
+                            role="status"
+                        ></p>
+
+                    </form>
+
+                    <p class="rsvp-signature">
+                        You're on the list?
+                    </p>
+
+                </div>
+            </div>
+        </section>
+        <script src="rsvp.js"></script>
     </body>
 </html>

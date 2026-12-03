@@ -1,0 +1,82 @@
+.spotted-scene {
+    box-sizing: border-box;
+    padding: 0 20px;
+    scroll-margin-top: 20px;
+}
+
+.spotted-card {
+    box-sizing: border-box;
+    max-width: 620px;
+    margin: auto;
+    padding: 20px;
+    background: #fff;
+    color: #202020;
+    font-family: Tahoma, Arial, sans-serif;
+    border-radius: 20px;
+    margin-top: 10px;
+}
+
+.spotted-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.spotted-cutout {
+    color: #000;
+    padding: 6px 14px;
+    font: italic 22px Georgia, serif;
+    transform: rotate(-5deg);
+    clip-path: polygon(
+        1% 5%, 12% 2%, 25% 5%, 42% 0,
+        62% 4%, 80% 1%, 98% 5%, 100% 90%,
+        84% 98%, 66% 94%, 48% 100%, 20% 95%, 0 99%
+    );
+}
+
+.spotted-exclusive {
+    font: italic 10px Georgia, serif;
+    text-align: center;
+    transform: rotate(4deg);
+}
+
+.spotted-intro {
+    font: italic 10px Georgia, serif;
+    text-align: center;
+    margin: 15px 0;
+}
+
+.spotted-detail {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 0;
+    border-top: 1px dashed #aaa;
+    font-size: 8px;
+
+}
+
+.spotted-icon {
+    color: #CA857A;
+    font-size: 16px;
+}
+
+.spotted-label {
+    display: block;
+    color: #CA857A;
+    font-size: 8px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+}
+
+.spotted-signature {
+    border-top: 1px dashed #aaa;
+    padding-top: 12px;
+    margin: 0;
+    text-align: right;
+    color: #2479bd;
+    font: italic 10px Georgia, serif;
+}
