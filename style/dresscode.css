@@ -1,9 +1,76 @@
 .dresscode-scene {
+    position: relative;
+    z-index: 1;
     box-sizing: border-box;
     width: 100%;
     max-width: 620px;
+    margin-top: -15px;
     color: #fff;
     scroll-margin-top: 20px;
+}
+
+.fashion-editorial {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    max-width: 620px;
+}
+
+.fashion-editorial-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    mask-image: linear-gradient(
+        to bottom,
+        #000 0%,
+        #000 60%,
+        transparent 100%
+    );
+}
+
+.fashion-editorial-content {
+    position: relative;
+    z-index: 1;
+    margin-top: -22%;
+    padding: 0 15px;
+    text-align: center;
+}
+
+.fashion-editorial-label,
+.fashion-editorial-caption {
+    display: block;
+    text-transform: uppercase;
+}
+
+.fashion-editorial-label {
+    color: #BFC477;
+    font-size: 9px;
+    letter-spacing: 4px;
+}
+
+.fashion-editorial-title {
+    margin: 10px 0;
+    color: #F5F8D1;
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-weight: normal;
+    font-style: italic;
+    letter-spacing: -1px;
+}
+
+.fashion-editorial-description {
+    max-width: 400px;
+    margin: 10px auto;
+    color: #ccc;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.fashion-editorial-caption {
+    margin-top: 25px;
+    color: #89985C;
+    font-size: 15px;
+    letter-spacing: 3px;
 }
 
 .dresscode-collage {
@@ -18,12 +85,12 @@
     position: absolute;
     top: 1%;
     left: 0;
-    width: 100%;
-    text-align: center;
     z-index: 10;
+    width: 100%;
     color: #F5F8D1;
-    text-shadow: 0 0 4px #BFC477;
     font-size: 10px;
+    text-align: center;
+    text-shadow: 0 0 4px #BFC477;
 }
 
 .dress-photo {
@@ -33,93 +100,97 @@
     object-position: center;
     background-color: #252525;
     box-shadow: 0 0 8px #000a;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-/* Jeans e colares de pérolas */
+.photo-2,
+.photo-3,
+.photo-8 {
+    object-position: center bottom;
+}
+
+.photo-5,
+.photo-6,
+.photo-9 {
+    right: 2.8%;
+}
+
 .photo-1 {
     top: 6.15%;
     left: 2.8%;
+    z-index: 1;
     width: 30.5%;
     height: 34.6%;
-    z-index: 1;
 }
 
-/* Blazer e gravata — fundo vermelho */
 .photo-2 {
     top: 4.9%;
     left: 34.7%;
+    z-index: 2;
     width: 35%;
     height: 26.9%;
-    object-position: center bottom;
-    z-index: 2;
 }
 
-/* Blusa preta e saia de paetês */
 .photo-3 {
     top: 42.15%;
     left: 3.9%;
+    z-index: 2;
     width: 30.5%;
     height: 25.4%;
-    object-position: center bottom;
-    z-index: 2;
 }
 
-/* Blazer vinho e meia-calça branca */
 .photo-4 {
     top: 62.6%;
     left: 35.3%;
+    z-index: 4;
     width: 33.3%;
     height: 24.6%;
-    z-index: 4;
 }
 
-/* Luvas transparentes com brilho */
 .photo-5 {
     top: 10%;
-    right: 2.8%;
+    z-index: 1;
     width: 26.4%;
     height: 29.8%;
-    z-index: 1;
 }
 
-/* Blazer preto e calça brilhante */
 .photo-6 {
     top: 41.4%;
-    right: 2.8%;
+    z-index: 2;
     width: 28.6%;
     height: 35.2%;
-    z-index: 2;
 }
 
-/* Casaco azul — destaque central */
 .photo-7 {
     top: 33.85%;
     left: 31.9%;
+    z-index: 5;
     width: 38.6%;
     height: 26.8%;
-    z-index: 5;
 }
 
-/* Casaco branco */
 .photo-8 {
     top: 69.2%;
     left: 2.5%;
+    z-index: 3;
     width: 34.7%;
     height: 28.8%;
-    object-position: center bottom;
-    z-index: 3;
 }
 
-/* Vestido preto brilhante */
 .photo-9 {
     top: 78%;
-    right: 2.8%;
+    z-index: 3;
     width: 28.3%;
     height: 20.5%;
-    z-index: 3;
 }
 
-/* Mobile */
+@media (hover: hover) and (pointer: fine) {
+    .dress-photo:hover {
+        z-index: 20;
+        transform: scale(1.05);
+        box-shadow: 0 8px 25px #000c;
+    }
+}
 
 @media (max-width: 420px) {
     .dresscode-scene {
@@ -131,12 +202,32 @@
     }
 }
 
-/* Desktop */
-
 @media (min-width: 1024px) {
     .dresscode-scene {
         max-width: 950px;
-        margin: 60px auto;
+        margin: -30px auto 60px;
+    }
+
+    .fashion-editorial {
+        max-width: 900px;
+    }
+
+    .fashion-editorial-label {
+        font-size: 13px;
+        letter-spacing: 6px;
+    }
+
+    .fashion-editorial-title {
+        font-size: 58px;
+    }
+
+    .fashion-editorial-description {
+        font-size: 16px;
+    }
+
+    .fashion-editorial-caption {
+        margin-top: 35px;
+        font-size: 24px;
     }
 
     .dresscode-intro {
@@ -145,17 +236,5 @@
 
     .dress-photo {
         box-shadow: 0 0 15px #000a;
-    }
-}
-
-.dress-photo {
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-@media (hover: hover) and (pointer: fine) {
-    .dress-photo:hover {
-        transform: scale(1.05);
-        z-index: 20;
-        box-shadow: 0 8px 25px #000c;
     }
 }

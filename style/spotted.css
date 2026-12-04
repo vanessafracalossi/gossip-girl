@@ -1,7 +1,10 @@
 .spotted-scene {
-    box-sizing: border-box;
-    padding: 25px 15px;
-    scroll-margin-top: 20px;
+    position: relative;
+    z-index: 2;
+    width: 85%;
+    top: 20px;
+    margin-inline: auto;
+    margin-bottom: 0;
 }
 
 .spotted-card {
@@ -93,7 +96,6 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 5px;
 
     padding: 12px 8px;
 
@@ -218,7 +220,6 @@
 
     .spotted-datetime {
         padding: 25px 15px;
-        gap: 10px;
     }
 
     .spotted-date {
@@ -242,4 +243,14 @@
         padding-top: 20px;
         font-size: 22px;
     }
+}
+
+.spotted-scene {
+    position: relative;
+    z-index: 2;
+    margin-bottom: 0;
+}
+
+.spotted-card {
+    box-shadow: 0 10px 25px #0009;
 }
