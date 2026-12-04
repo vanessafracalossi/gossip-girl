@@ -14,21 +14,31 @@ function hideToast() {
     toast.hidden = true;
 }
 
-function showToast(success) {
+function showToast(success, presenca = null) {
     clearTimeout(toastTimeout);
 
-    toast.classList.toggle('success', success);
+    const declined = success && presenca === 'nao';
+
+    toast.classList.toggle('success', success && !declined);
+    toast.classList.toggle('declined', declined);
     toast.classList.toggle('error', !success);
 
-    toastIcon.textContent = success ? '✓' : '!';
-
-    toastTitle.textContent = success
-        ? "You're on the list!"
-        : 'Oops... Scandal alert!';
-
-    toastMessage.textContent = success
-        ? 'Sua resposta foi registrada com sucesso.'
-        : 'Não foi possível registrar sua resposta. Tente novamente.';
+    if (!success) {
+        toastIcon.textContent = '!';
+        toastTitle.textContent = 'Oops... Scandal alert!';
+        toastMessage.textContent =
+            'Não foi possível registrar sua resposta. Tente novamente.';
+    } else if (declined) {
+        toastIcon.textContent = 'X';
+        toastTitle.textContent = 'Missing in action?';
+        toastMessage.textContent =
+            'Sua ausência foi registrada. Parece que você terá que descobrir os escândalos pela boca de outra pessoa.';
+    } else {
+        toastIcon.textContent = '✓';
+        toastTitle.textContent = "You're on the list!";
+        toastMessage.textContent =
+            'Sua presença foi confirmada com sucesso.';
+    }
 
     toast.hidden = false;
     toastTimeout = setTimeout(hideToast, 8000);
@@ -68,8 +78,7 @@ form.addEventListener('submit', async (event) => {
         }
 
         form.reset();
-        showToast(true);
-
+        showToast(true, presenca);
     } catch (error) {
         showToast(false);
 

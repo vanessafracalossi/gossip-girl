@@ -212,7 +212,11 @@
 }
 
 .rsvp-toast.error {
-    --toast-color: #A34E3D;
+    --toast-color: #CA857A;
+}
+
+.rsvp-toast.declined {
+    --toast-color: #C67C99;
 }
 
 .toast-header {
